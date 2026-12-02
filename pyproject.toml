@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "glow-grid"
+version = "0.1.0"
+description = "A tiny Lights Out-style puzzle game: play in your terminal, with daily puzzles, undo, exact-solver hints, and a par score."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kevin Vasilescu" }]
+keywords = ["puzzle", "game", "lights-out", "gf2", "terminal-game", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Games/Entertainment :: Puzzle Games",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "hypothesis", "ruff", "mypy", "build", "twine"]
+
+[project.scripts]
+glowgrid = "glow_grid.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/kevin-vasilescu/glow-grid"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glow_grid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.mypy]
+strict = true
